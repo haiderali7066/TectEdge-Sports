@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api
+Disallow: /private
+
+# Sitemap
+Sitemap: https://tectedgesports.com/sitemap.xml
+
+# Crawl delay for heavy crawlers
+User-agent: AhrefsBot
+User-agent: SemrushBot
+Crawl-delay: 10
