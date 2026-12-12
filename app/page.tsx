@@ -1,21 +1,54 @@
+import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { FiArrowDownRight, FiArrowRight, FiCheck, FiGlobe, FiLayers, FiMessageSquare } from 'react-icons/fi'
 import { cms } from '@/lib/cms'
 import HomeSections from '@/components/home-sections'
+import { COMPANY } from '@/lib/constants'
 
-export const metadata = { alternates: { canonical: '/' } }
+export const metadata: Metadata = {
+  title: 'Custom Sports Gloves & Sportswear Manufacturer in Sialkot',
+  description:
+    'Work with Tectedge Sports on custom fitness gloves, boxing gloves, and sportswear. From early samples to production, our Sialkot team keeps your brand close to every detail.',
+  alternates: { canonical: '/' },
+  openGraph: {
+    title: 'Custom Sports Gloves & Sportswear | Tectedge Sports',
+    description:
+      'Custom gloves and sportswear, made with your brand in mind by our team in Sialkot, Pakistan.',
+    url: '/',
+    type: 'website',
+  },
+}
 
 export default async function Home() {
   const categories = (await cms.getEntries('featured')).sort((a, b) => a.data.order - b.data.order)
+  const organizationJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: COMPANY.name,
+    description: COMPANY.description,
+    url: 'https://tectedgesports.com',
+    email: COMPANY.email,
+    telephone: COMPANY.phone,
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Sialkot',
+      addressCountry: 'PK',
+    },
+  }
+
   return <div>
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd).replace(/</g, '\\u003c') }}
+    />
     <section className="relative isolate flex min-h-[620px] items-center overflow-hidden bg-foreground text-background md:min-h-[670px]">
       <Image src="/images/hero-factory.jpg" alt="Sportswear manufacturing in Sialkot" fill priority className="-z-20 object-cover" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-foreground via-foreground/90 to-foreground/30" />
-      <div className="mx-auto w-full max-w-7xl px-5 py-24 sm:px-8"><div className="max-w-3xl">
-        <p className="mb-7 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.22em] text-background/80"><span className="h-px w-10 bg-brand" /> Crafted in Sialkot. Made for everywhere.</p>
-        <h1 className="text-balance text-5xl font-black leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">Made for the work.<br /><span className="text-brand-light">Built for your brand.</span></h1>
-        <p className="mt-7 max-w-xl text-lg leading-relaxed text-background/80">From the first sample to the final stitch, we help brands bring custom gloves and sportswear to life.</p>
+      <div className="mx-auto w-full max-w-7xl px-5 py-16 sm:px-8 md:py-24"><div className="max-w-3xl">
+        <p className="mb-7 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.22em] text-background/80"><span className="h-px w-10 bg-brand" /> Made in Sialkot. Made for your next idea.</p>
+        <h1 className="text-balance text-5xl font-black leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">Good gear starts<br /><span className="text-brand-light">with a good partner.</span></h1>
+        <p className="mt-7 max-w-xl text-lg leading-relaxed text-background/80">Have a sketch, a sample, or just the start of an idea? We&apos;ll talk it through with you and help shape it into gloves and sportswear your brand can call its own.</p>
         <div className="mt-10 flex flex-wrap gap-3"><Link href="/products" className="inline-flex items-center gap-5 bg-brand px-6 py-4 text-sm font-bold text-background hover:opacity-90">Explore our products <FiArrowRight aria-hidden="true" /></Link><Link href="/contact" className="inline-flex items-center gap-5 border border-background/60 px-6 py-4 text-sm font-bold text-background hover:bg-background/10">Talk to our team <FiArrowDownRight aria-hidden="true" /></Link></div>
       </div></div>
       <div className="absolute bottom-0 right-0 hidden border-l border-t border-background/20 bg-foreground/70 px-8 py-5 text-xs font-semibold uppercase tracking-widest text-background/80 lg:block">Gloves / Activewear / Apparel</div>

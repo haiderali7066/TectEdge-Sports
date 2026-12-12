@@ -4,7 +4,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Metadata } from 'next'
 import { COMPANY } from '@/lib/constants'
-import { Award, Users, Zap, Globe } from 'lucide-react'
+import { FiAward, FiGlobe, FiUsers, FiZap } from 'react-icons/fi'
 
 // export const metadata = {
 //   title: 'About Tectedge Sports - Premium Manufacturing Partner',
@@ -43,22 +43,22 @@ export default function About() {
 
   const values = [
     {
-      icon: Award,
+      icon: FiAward,
       title: 'Quality First',
       description: 'Uncompromising standards in every product we manufacture'
     },
     {
-      icon: Users,
+      icon: FiUsers,
       title: 'Partnership Focus',
       description: 'Building long-term relationships with all our clients'
     },
     {
-      icon: Zap,
+      icon: FiZap,
       title: 'Fast Execution',
       description: 'Quick turnarounds without sacrificing quality standards'
     },
     {
-      icon: Globe,
+      icon: FiGlobe,
       title: 'Global Reach',
       description: 'Serving clients across North America, Europe, and beyond'
     },
