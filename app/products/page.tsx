@@ -1,7 +1,6 @@
 'use client'
 
 import { Metadata } from 'next'
-import { useEffect } from 'react'
 import ProductCard from '@/components/product-card'
 import { PRODUCTS } from '@/lib/constants'
 import Link from 'next/link'
@@ -15,28 +14,6 @@ export default function Products() {
   const gloves = PRODUCTS.filter((p) => p.category === 'gloves')
   const apparel = PRODUCTS.filter((p) => p.category === 'apparel')
 
-  useEffect(() => {
-    const observerOptions = {
-      threshold: 0.1,
-      rootMargin: '0px 0px -100px 0px',
-    }
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('animate-fadeInUp')
-          observer.unobserve(entry.target)
-        }
-      })
-    }, observerOptions)
-
-    document.querySelectorAll('[data-animate]').forEach((el) => {
-      observer.observe(el)
-    })
-
-    return () => observer.disconnect()
-  }, [])
-
   return (
     <div>
       {/* Hero */}
@@ -46,7 +23,7 @@ export default function Products() {
           <div className="absolute -bottom-8 left-10 w-72 h-72 bg-secondary rounded-full mix-blend-multiply filter blur-3xl opacity-20"></div>
         </div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div data-animate className="opacity-0">
+          <div data-animate className="">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-balance">
               Our <span className="text-primary">Premium</span> Products
             </h1>
@@ -60,7 +37,7 @@ export default function Products() {
       {/* Gloves Section */}
       <section className="py-16 md:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div data-animate className="opacity-0 mb-12">
+          <div data-animate className=" mb-12">
             <div className="inline-block bg-primary/10 border border-primary/20 rounded-full px-4 py-1.5 mb-4">
               <span className="text-primary font-semibold text-sm">Our Specialty</span>
             </div>
@@ -72,7 +49,7 @@ export default function Products() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {gloves.map((product, idx) => (
-              <div key={product.id} data-animate className="opacity-0 animate-fadeInUp" style={{ animationDelay: `${idx * 100}ms`, animationFillMode: 'forwards' }}>
+              <div key={product.id} data-animate className=" " style={{ animationDelay: `${idx * 100}ms`, animationFillMode: 'forwards' }}>
                 <ProductCard {...product} />
               </div>
             ))}
@@ -86,7 +63,7 @@ export default function Products() {
           <div className="absolute top-0 left-0 w-96 h-96 bg-secondary rounded-full mix-blend-multiply filter blur-3xl"></div>
         </div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div data-animate className="opacity-0 mb-12">
+          <div data-animate className=" mb-12">
             <div className="inline-block bg-secondary/10 border border-secondary/20 rounded-full px-4 py-1.5 mb-4">
               <span className="text-secondary font-semibold text-sm">Expanding Range</span>
             </div>
@@ -98,7 +75,7 @@ export default function Products() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {apparel.map((product, idx) => (
-              <div key={product.id} data-animate className="opacity-0 animate-fadeInUp" style={{ animationDelay: `${idx * 100}ms`, animationFillMode: 'forwards' }}>
+              <div key={product.id} data-animate className=" " style={{ animationDelay: `${idx * 100}ms`, animationFillMode: 'forwards' }}>
                 <ProductCard {...product} />
               </div>
             ))}
@@ -109,14 +86,14 @@ export default function Products() {
       {/* Customization Info */}
       <section className="py-16 md:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div data-animate className="opacity-0 bg-gradient-to-br from-primary/10 to-secondary/10 border-2 border-primary/20 rounded-2xl p-8 md:p-12 text-center">
+          <div data-animate className=" bg-gradient-to-br from-primary/10 to-secondary/10 border-2 border-primary/20 rounded-2xl p-8 md:p-12 text-center">
             <h2 className="text-2xl md:text-3xl font-bold mb-4">Custom Products Available</h2>
             <p className="text-muted-foreground max-w-2xl mx-auto mb-8 text-base md:text-lg leading-relaxed">
               Can&apos;t find exactly what you&apos;re looking for? We offer complete customization for all products with flexible MOQs and no hidden costs. From design to delivery, we&apos;re here to support your vision.
             </p>
             <Link
               href="/contact"
-              className="inline-block bg-primary text-primary-foreground px-8 py-3.5 rounded-lg font-semibold hover:shadow-lg transition-all duration-300 transform hover:scale-105"
+              className="inline-block bg-primary text-primary-foreground px-8 py-3.5 rounded-lg font-semibold hover:shadow-lg transition-all duration-300 transform "
             >
               Request Custom Product
             </Link>
@@ -127,7 +104,7 @@ export default function Products() {
       {/* Why Our Products */}
       <section className="py-16 md:py-24 bg-muted">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div data-animate className="opacity-0 mb-12">
+          <div data-animate className=" mb-12">
             <h2 className="text-3xl md:text-4xl font-bold mb-4 text-balance">Why Our <span className="text-primary">Products</span></h2>
             <p className="text-muted-foreground max-w-2xl text-base md:text-lg">
               Quality, consistency, and attention to detail set our products apart in the market.
@@ -143,7 +120,7 @@ export default function Products() {
               { title: 'Fast Delivery', desc: 'Efficient production processes ensure timely fulfillment' },
               { title: 'Customization Support', desc: 'Full design and development support for your unique needs' },
             ].map((item, idx) => (
-              <div key={item.title} data-animate className="opacity-0 animate-fadeInUp p-6 rounded-xl border border-border hover:border-primary hover:shadow-lg transition-all duration-300 group" style={{ animationDelay: `${idx * 50}ms`, animationFillMode: 'forwards' }}>
+              <div key={item.title} data-animate className="  p-6 rounded-xl border border-border hover:border-primary hover:shadow-lg transition-all duration-300 group" style={{ animationDelay: `${idx * 50}ms`, animationFillMode: 'forwards' }}>
                 <h3 className="font-bold text-lg mb-2 group-hover:text-primary transition-colors">{item.title}</h3>
                 <p className="text-muted-foreground text-sm">{item.desc}</p>
               </div>
@@ -158,12 +135,12 @@ export default function Products() {
           <div className="absolute top-0 right-0 w-96 h-96 bg-white rounded-full mix-blend-multiply filter blur-3xl"></div>
         </div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div data-animate className="opacity-0 text-center">
+          <div data-animate className=" text-center">
             <h2 className="text-3xl md:text-4xl font-bold mb-4 text-balance text-white">Ready to Order?</h2>
             <p className="text-white/80 max-w-2xl mx-auto mb-8 text-base md:text-lg">
               Get in touch with our sales team to place an order or request samples.
             </p>
-            <Link href="/contact" className="inline-block bg-white text-foreground px-8 py-3.5 rounded-lg font-semibold hover:shadow-xl transition-all duration-300 transform hover:scale-105">
+            <Link href="/contact" className="inline-block bg-white text-foreground px-8 py-3.5 rounded-lg font-semibold hover:shadow-xl transition-all duration-300 transform ">
               Start Your Order
             </Link>
           </div>

@@ -19,5 +19,5 @@ export const metadata: Metadata = {
   icons: { icon: '/icon.svg', apple: '/apple-icon.png' },
 }
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" className={`${geist.variable} ${geistMono.variable} bg-background`}><body className="bg-background font-sans text-foreground antialiased"><Header /><main className="min-h-screen">{children}</main><Footer /><WhatsAppButton />{process.env.NODE_ENV === 'production' && <Analytics />}</body></html>
+  return <html lang="en" className={`${geist.variable} ${geistMono.variable} bg-background`}><head><style>{'*, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }'}</style></head><body className="bg-background font-sans text-foreground antialiased"><Header /><main className="min-h-screen">{children}</main><Footer /><WhatsAppButton />{process.env.NODE_ENV === 'production' && <Analytics />}</body></html>
 }

@@ -11,7 +11,7 @@ export default function WhatsAppButton() {
       href={whatsappUrl}
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed bottom-8 right-8 z-40 flex items-center justify-center w-16 h-16 bg-primary hover:bg-primary/90 text-primary-foreground rounded-full shadow-lg animate-pulse-glow transition-all duration-300 hover:scale-110"
+      className="fixed bottom-8 right-8 z-40 flex items-center justify-center w-16 h-16 bg-primary hover:bg-primary/90 text-primary-foreground rounded-full shadow-lg "
       aria-label="Contact us on WhatsApp"
       title="Chat with us on WhatsApp"
     >

@@ -3,6 +3,22 @@ import { defineCollection, defineConfig, fields } from 'v0-cms/config'
 
 export default defineConfig({
   collections: {
+    homepage: defineCollection({
+      label: 'Homepage sections',
+      body: false,
+      titleField: 'title',
+      schema: z.object({
+        title: z.string(),
+        processHeading: z.string(),
+        processDescription: fields.textarea(),
+        steps: z.array(z.object({ title: z.string(), description: fields.textarea() })),
+        customHeading: z.string(),
+        customDescription: fields.textarea(),
+        customDetails: z.array(z.string()),
+        contactHeading: z.string(),
+        contactDescription: fields.textarea(),
+      }),
+    }),
     featured: defineCollection({
       label: 'Homepage featured products',
       body: false,
