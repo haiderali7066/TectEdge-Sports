@@ -1,9 +1,19 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 
+*,
+*::before,
+*::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 :root {
+  --brand: #c52835;
+  --brand-light: #ff6872;
   --background: #ffffff;
   --foreground: #05162E;
   --card: #f9fafb;
@@ -77,6 +87,8 @@
 @theme inline {
   --font-sans: 'Geist', 'Geist Fallback';
   --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --color-brand: var(--brand);
+  --color-brand-light: var(--brand-light);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -122,6 +134,11 @@
   body {
     @apply bg-background text-foreground;
   }
+}
+
+@layer components {
+  .nav-link { @apply text-sm font-semibold text-foreground transition-colors hover:text-brand; }
+  .eyebrow { @apply text-xs font-bold uppercase tracking-[0.2em] text-brand; }
 }
 
 @layer utilities {

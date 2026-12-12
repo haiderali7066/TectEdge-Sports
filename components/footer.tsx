@@ -1,179 +1,21 @@
 import Link from 'next/link'
-import { COMPANY, NAVIGATION } from '@/lib/constants'
-import { MessageCircle, Mail, MapPin, Phone, Instagram, Facebook, Twitter, Youtube } from 'lucide-react'
+import { FiArrowUpRight, FiMail, FiMapPin, FiPhone } from 'react-icons/fi'
+import { COMPANY } from '@/lib/constants'
 
-const PRODUCT_LINKS = [
-  { label: 'Fitness Gloves', href: '/products/fitness-gloves' },
-  { label: 'Weightlifting Gloves', href: '/products/weightlifting-gloves' },
-  { label: 'Work & Safety Gloves', href: '/products/work-gloves' },
-  { label: 'Gym Wear', href: '/products/gym-wear' },
-  { label: 'Hoodies & Streetwear', href: '/products/hoodies' },
-  { label: 'Tracksuits', href: '/products/tracksuits' },
+const links = [
+  { title: 'Explore', items: [{ label: 'About us', href: '/about' }, { label: 'Our products', href: '/products' }, { label: 'Our capabilities', href: '/capabilities' }, { label: 'Who we work with', href: '/clients' }] },
+  { title: 'Manufacturing', items: [{ label: 'Our process', href: '/manufacturing-process' }, { label: 'Production capacity', href: '/production-capacity' }, { label: 'Get in touch', href: '/contact' }] },
 ]
-
 export default function Footer() {
-  const whatsappUrl = `https://wa.me/${COMPANY.whatsapp?.replace(/\D/g, '')}?text=${encodeURIComponent(
-    "Hello! I'm interested in Tectedge Sports products. Could you provide more information?"
-  )}`
-
-  return (
-    <footer className="bg-[#0d0d1a] text-white">
-      {/* CTA Banner */}
-      <div className="bg-[#e63946]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row items-center justify-between gap-4">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-white/70 mb-1">Ready to start?</p>
-            <h3 className="text-2xl font-black text-white">Get a Free Quote Today</h3>
-          </div>
-          <div className="flex gap-3 flex-shrink-0">
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 bg-white text-[#e63946] px-6 py-3 rounded text-sm font-bold hover:bg-white/90 transition-colors shadow-lg"
-            >
-              <MessageCircle size={16} />
-              WhatsApp Us
-            </a>
-            <Link
-              href="/contact"
-              className="flex items-center gap-2 border-2 border-white text-white px-6 py-3 rounded text-sm font-bold hover:bg-white/10 transition-colors"
-            >
-              Send Inquiry
-            </Link>
-          </div>
-        </div>
-      </div>
-
-      {/* Main Footer */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 mb-12">
-          {/* Brand Column */}
-          <div className="md:col-span-4">
-            <div className="flex items-center gap-2 mb-5">
-              <div className="w-9 h-9 bg-[#e63946] rounded flex items-center justify-center">
-                <span className="text-white font-black text-sm">TS</span>
-              </div>
-              <span className="font-black text-white text-xl tracking-tight">
-                TECTEDGE
-                <span className="font-light text-white/50 ml-1 text-sm">SPORTS</span>
-              </span>
-            </div>
-            <p className="text-white/60 text-sm leading-relaxed mb-6">
-              Pakistan-based sports goods manufacturer from Sialkot — the global hub of sports production.
-              Premium gloves, activewear, and custom apparel for brands worldwide.
-            </p>
-
-            {/* Social Links */}
-            <div className="flex gap-3">
-              {[
-                { Icon: Facebook, href: '#', label: 'Facebook' },
-                { Icon: Instagram, href: '#', label: 'Instagram' },
-                { Icon: Twitter, href: '#', label: 'Twitter' },
-                { Icon: Youtube, href: '#', label: 'YouTube' },
-              ].map(({ Icon, href, label }) => (
-                <a
-                  key={label}
-                  href={href}
-                  aria-label={label}
-                  className="w-9 h-9 rounded bg-white/10 flex items-center justify-center hover:bg-[#e63946] transition-colors"
-                >
-                  <Icon size={15} />
-                </a>
-              ))}
-            </div>
-          </div>
-
-          {/* Quick Links */}
-          <div className="md:col-span-2">
-            <h4 className="font-bold text-white text-xs uppercase tracking-widest mb-5">Useful Links</h4>
-            <ul className="space-y-3">
-              {NAVIGATION.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="text-white/60 hover:text-white text-sm transition-colors hover:translate-x-1 inline-block"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Products */}
-          <div className="md:col-span-3">
-            <h4 className="font-bold text-white text-xs uppercase tracking-widest mb-5">Popular Categories</h4>
-            <ul className="space-y-3">
-              {PRODUCT_LINKS.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="text-white/60 hover:text-white text-sm transition-colors hover:translate-x-1 inline-block"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Contact */}
-          <div className="md:col-span-3">
-            <h4 className="font-bold text-white text-xs uppercase tracking-widest mb-5">Contact Us</h4>
-            <ul className="space-y-4">
-              <li>
-                <a
-                  href={`tel:${COMPANY.phone}`}
-                  className="flex items-start gap-3 text-sm group"
-                >
-                  <div className="w-8 h-8 rounded bg-white/10 flex items-center justify-center flex-shrink-0 group-hover:bg-[#e63946] transition-colors">
-                    <Phone size={13} />
-                  </div>
-                  <div>
-                    <p className="text-white/40 text-xs mb-0.5">Call Us</p>
-                    <p className="text-white/80 group-hover:text-white transition-colors">{COMPANY.phone}</p>
-                  </div>
-                </a>
-              </li>
-              <li>
-                <a
-                  href={`mailto:${COMPANY.email}`}
-                  className="flex items-start gap-3 text-sm group"
-                >
-                  <div className="w-8 h-8 rounded bg-white/10 flex items-center justify-center flex-shrink-0 group-hover:bg-[#e63946] transition-colors">
-                    <Mail size={13} />
-                  </div>
-                  <div>
-                    <p className="text-white/40 text-xs mb-0.5">Email Us</p>
-                    <p className="text-white/80 group-hover:text-white transition-colors break-all">{COMPANY.email}</p>
-                  </div>
-                </a>
-              </li>
-              <li className="flex items-start gap-3 text-sm">
-                <div className="w-8 h-8 rounded bg-white/10 flex items-center justify-center flex-shrink-0">
-                  <MapPin size={13} />
-                </div>
-                <div>
-                  <p className="text-white/40 text-xs mb-0.5">Based In</p>
-                  <p className="text-white/80">{COMPANY.location}</p>
-                </div>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        {/* Bottom Bar */}
-        <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-white/40 text-xs">
-            © {new Date().getFullYear()} {COMPANY.name}. All rights reserved.
-          </p>
-          <div className="flex items-center gap-6">
-            <Link href="/privacy" className="text-white/40 hover:text-white/70 text-xs transition-colors">Privacy Policy</Link>
-            <Link href="/terms" className="text-white/40 hover:text-white/70 text-xs transition-colors">Terms & Conditions</Link>
-          </div>
-        </div>
-      </div>
-    </footer>
-  )
+  return <footer className="bg-foreground text-background">
+    <div className="border-b border-background/20"><div className="mx-auto flex max-w-7xl flex-col justify-between gap-8 px-5 py-14 sm:px-8 md:flex-row md:items-end">
+      <div><p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-background/70">Let’s make something great</p><h2 className="max-w-2xl text-balance text-3xl font-bold tracking-tight md:text-4xl">Your next product starts with a conversation.</h2></div>
+      <Link href="/contact" className="inline-flex w-fit items-center gap-5 bg-brand px-6 py-4 text-sm font-bold text-background">Tell us about your project <FiArrowUpRight aria-hidden="true" /></Link>
+    </div></div>
+    <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8"><div className="grid gap-12 md:grid-cols-2 lg:grid-cols-12">
+      <div className="lg:col-span-4"><Link href="/" className="text-2xl font-black tracking-tight">TECTEDGE <span className="text-sm font-medium tracking-widest text-background/60">SPORTS</span></Link><p className="mt-5 max-w-xs text-sm leading-6 text-background/70">Thoughtfully made gloves and apparel for brands, teams, and businesses around the world. Proudly based in Sialkot.</p></div>
+      {links.map((group) => <div className="lg:col-span-2" key={group.title}><h3 className="mb-5 text-xs font-bold uppercase tracking-widest text-background/60">{group.title}</h3><ul className="flex flex-col gap-3">{group.items.map((item) => <li key={item.href}><Link href={item.href} className="text-sm text-background/80 hover:text-background">{item.label}</Link></li>)}</ul></div>)}
+      <div className="lg:col-span-4"><h3 className="mb-5 text-xs font-bold uppercase tracking-widest text-background/60">Get in touch</h3><div className="flex flex-col gap-4 text-sm text-background/80"><a className="flex items-center gap-3 hover:text-background" href={`mailto:${COMPANY.email}`}><FiMail aria-hidden="true" />{COMPANY.email}</a><a className="flex items-center gap-3 hover:text-background" href={`tel:${COMPANY.phone}`}><FiPhone aria-hidden="true" />{COMPANY.phone}</a><p className="flex items-center gap-3"><FiMapPin aria-hidden="true" />{COMPANY.location}</p></div></div>
+    </div><div className="mt-16 flex flex-col justify-between gap-3 border-t border-background/20 pt-6 text-xs text-background/60 sm:flex-row"><p>© {new Date().getFullYear()} {COMPANY.name}. All rights reserved.</p><p>Developed by <a href="https://devntomsolutions.com" target="_blank" rel="noopener noreferrer" className="text-background underline underline-offset-4">Devntom Solutions</a></p></div></div>
+  </footer>
 }

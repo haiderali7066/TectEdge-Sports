@@ -5,7 +5,7 @@ export const COMPANY = {
   location: 'Sialkot, Pakistan',
   phone: '+92 325 6036838',
   whatsapp: '+923256036838',
-  email: 'techtedgesports@gmail.com',
+  email: 'sports@devntomsolutions.com',
   description: 'Pakistan-based manufacturer specializing in premium fitness gloves, boxing gloves, work gloves, and custom sportswear.',
 }
 

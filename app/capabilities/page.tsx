@@ -4,13 +4,14 @@ import CapabilityCard from '@/components/capability-card'
 import { CAPABILITIES } from '@/lib/constants'
 
 export const metadata: Metadata = {
-  title: 'Our Capabilities - Tectedge Sports',
+  title: 'Our Capabilities',
+  alternates: { canonical: '/capabilities' },
   description: 'Explore Tectedge Sports manufacturing capabilities including sampling, R&D, mass production, and custom development.',
 }
 
 export default function Capabilities() {
   return (
-    <div className="pt-20">
+    <div>
       {/* Hero */}
       <section className="bg-muted py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

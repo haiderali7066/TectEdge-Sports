@@ -1,154 +1,64 @@
 'use client'
 
 import Link from 'next/link'
-import { COMPANY, NAVIGATION } from '@/lib/constants'
-import { Menu, X, Phone, Mail, MapPin, ChevronDown } from 'lucide-react'
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
+import { FiArrowUpRight, FiChevronDown, FiMail, FiMapPin, FiMenu, FiX } from 'react-icons/fi'
+import { COMPANY } from '@/lib/constants'
+
+const groups = [
+  { label: 'Products', links: [
+    { label: 'All products', href: '/products' },
+    { label: 'Fitness gloves', href: '/products/fitness-gloves' },
+    { label: 'Boxing gloves', href: '/products/boxing-gloves' },
+    { label: 'Work gloves', href: '/products/work-gloves' },
+    { label: 'Gym wear', href: '/products/gym-wear' },
+    { label: 'Hoodies & tracksuits', href: '/products/hoodies' },
+  ] },
+  { label: 'Manufacturing', links: [
+    { label: 'Our capabilities', href: '/capabilities' },
+    { label: 'Our process', href: '/manufacturing-process' },
+    { label: 'Production capacity', href: '/production-capacity' },
+  ] },
+]
 
 export default function Header() {
-  const [isOpen, setIsOpen] = useState(false)
-  const [isScrolled, setIsScrolled] = useState(false)
-
-  useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 10)
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
-
+  const [open, setOpen] = useState(false)
   return (
-    <header className="fixed top-0 left-0 right-0 z-50">
-      {/* Top Contact Bar */}
-      <div className="bg-[#1a1a2e] text-white/80 text-xs py-2 hidden md:block">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-          <div className="flex items-center gap-6">
-            <a
-              href={`tel:${COMPANY.phone}`}
-              className="flex items-center gap-1.5 hover:text-white transition-colors"
-            >
-              <Phone size={12} />
-              <span>{COMPANY.phone}</span>
-            </a>
-            <a
-              href={`mailto:${COMPANY.email}`}
-              className="flex items-center gap-1.5 hover:text-white transition-colors"
-            >
-              <Mail size={12} />
-              <span>{COMPANY.email}</span>
-            </a>
-          </div>
-          <div className="flex items-center gap-1.5">
-            <MapPin size={12} />
-            <span>{COMPANY.location}</span>
-          </div>
+    <header className="relative z-50 bg-background text-foreground">
+      <div className="bg-foreground text-background">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-2 text-xs sm:px-8">
+          <span className="flex items-center gap-2"><FiMapPin aria-hidden="true" /> Made in Sialkot, Pakistan</span>
+          <a href={`mailto:${COMPANY.email}`} className="hidden items-center gap-2 hover:underline sm:flex"><FiMail aria-hidden="true" /> {COMPANY.email}</a>
         </div>
       </div>
-
-      {/* Main Nav */}
-      <div
-        className={`transition-all duration-300 ${
-          isScrolled
-            ? 'bg-white/98 backdrop-blur-xl shadow-[0_4px_30px_rgba(0,0,0,0.12)]'
-            : 'bg-white shadow-sm'
-        }`}
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
-          {/* Logo */}
-          <Link href="/" className="flex items-center gap-2 group">
-            <div className="w-8 h-8 bg-[#1a1a2e] rounded flex items-center justify-center">
-              <span className="text-white font-black text-xs">TS</span>
-            </div>
-            <span className="font-black text-[#1a1a2e] text-lg tracking-tight group-hover:text-[#e63946] transition-colors">
-              TECTEDGE
-              <span className="font-light text-gray-400 ml-1 text-sm">SPORTS</span>
-            </span>
+      <div className="border-b border-border">
+        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-6 px-5 sm:px-8">
+          <Link href="/" className="flex items-center gap-3" aria-label="Tectedge Sports home">
+            <span className="flex size-10 items-center justify-center rounded-sm bg-brand text-sm font-black text-background">TE</span>
+            <span className="flex flex-col leading-none"><span className="text-xl font-black tracking-tight">TECTEDGE</span><span className="mt-1 text-[10px] font-bold tracking-[0.3em] text-muted-foreground">SPORTS</span></span>
           </Link>
-
-          {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-1">
-            {NAVIGATION.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="relative px-4 py-2 text-sm font-medium text-gray-600 hover:text-[#1a1a2e] transition-colors group"
-              >
-                {item.label}
-                <span className="absolute bottom-0 left-4 right-4 h-0.5 bg-[#e63946] scale-x-0 group-hover:scale-x-100 transition-transform duration-200 origin-left" />
-              </Link>
-            ))}
+          <nav aria-label="Main navigation" className="hidden items-center gap-8 lg:flex">
+            <Link className="nav-link" href="/about">About</Link>
+            {groups.map((group) => <div className="group relative py-7" key={group.label}>
+              <button type="button" className="nav-link flex items-center gap-1" aria-haspopup="true">{group.label}<FiChevronDown aria-hidden="true" /></button>
+              <div className="invisible absolute left-0 top-full min-w-56 translate-y-1 border border-border bg-background p-2 opacity-0 shadow-xl transition-all group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+                {group.links.map((link) => <Link className="block px-4 py-3 text-sm font-medium hover:bg-muted hover:text-brand focus:bg-muted" href={link.href} key={link.href}>{link.label}</Link>)}
+              </div>
+            </div>)}
+            <Link className="nav-link" href="/clients">Who we work with</Link>
+            <Link className="nav-link" href="/contact">Contact</Link>
           </nav>
-
-          {/* CTA */}
-          <div className="hidden md:flex items-center gap-3">
-            <a
-              href={`https://wa.me/${COMPANY.whatsapp?.replace(/\D/g, '')}?text=Hello! I'm interested in Tectedge Sports products.`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm font-semibold text-[#1a1a2e] hover:text-[#e63946] transition-colors"
-            >
-              WhatsApp
-            </a>
-            <Link
-              href="/contact"
-              className="bg-[#e63946] text-white px-5 py-2.5 rounded text-sm font-bold hover:bg-[#c1121f] transition-colors shadow-md hover:shadow-lg"
-            >
-              Quick Inquiry
-            </Link>
-          </div>
-
-          {/* Mobile Menu Toggle */}
-          <button
-            className="md:hidden p-2 rounded hover:bg-gray-100 transition-colors"
-            onClick={() => setIsOpen(!isOpen)}
-          >
-            {isOpen ? <X size={22} className="text-[#1a1a2e]" /> : <Menu size={22} className="text-[#1a1a2e]" />}
-          </button>
+          <Link href="/contact" className="hidden items-center gap-3 bg-brand px-5 py-3 text-sm font-bold text-background transition-opacity hover:opacity-90 lg:flex">Start a project <FiArrowUpRight aria-hidden="true" /></Link>
+          <button className="flex size-11 items-center justify-center border border-border lg:hidden" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-navigation" aria-label={open ? 'Close menu' : 'Open menu'}>{open ? <FiX size={22} /> : <FiMenu size={22} />}</button>
         </div>
       </div>
-
-      {/* Mobile Nav */}
-      <div
-        className={`md:hidden bg-white border-t border-gray-100 shadow-xl transition-all duration-300 overflow-hidden ${
-          isOpen ? 'max-h-screen opacity-100' : 'max-h-0 opacity-0'
-        }`}
-      >
-        <div className="max-w-7xl mx-auto px-4 py-4 space-y-1">
-          {/* Contact Info Mobile */}
-          <div className="flex gap-4 py-3 border-b border-gray-100 mb-2">
-            <a href={`tel:${COMPANY.phone}`} className="flex items-center gap-1.5 text-xs text-gray-500">
-              <Phone size={12} />
-              {COMPANY.phone}
-            </a>
-          </div>
-          {NAVIGATION.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="flex items-center justify-between px-3 py-3 rounded text-sm font-medium text-gray-700 hover:bg-gray-50 hover:text-[#1a1a2e] transition-colors"
-              onClick={() => setIsOpen(false)}
-            >
-              {item.label}
-            </Link>
-          ))}
-          <div className="pt-2 pb-2 flex gap-2">
-            <Link
-              href="/contact"
-              className="flex-1 bg-[#e63946] text-white px-4 py-3 rounded text-sm font-bold text-center hover:bg-[#c1121f] transition-colors"
-              onClick={() => setIsOpen(false)}
-            >
-              Quick Inquiry
-            </Link>
-            <a
-              href={`https://wa.me/${COMPANY.whatsapp?.replace(/\D/g, '')}?text=Hello!`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex-1 bg-green-500 text-white px-4 py-3 rounded text-sm font-bold text-center hover:bg-green-600 transition-colors"
-              onClick={() => setIsOpen(false)}
-            >
-              WhatsApp
-            </a>
-          </div>
+      {open && <nav id="mobile-navigation" aria-label="Mobile navigation" className="max-h-[75vh] overflow-y-auto border-b border-border bg-background px-5 py-5 lg:hidden">
+        <div className="flex flex-col gap-1"><Link href="/about" onClick={() => setOpen(false)} className="py-3 font-semibold">About</Link>
+          {groups.map((group) => <details key={group.label} className="border-t border-border py-3"><summary className="cursor-pointer font-semibold">{group.label}</summary><div className="flex flex-col gap-3 px-4 pt-4">{group.links.map((link) => <Link key={link.href} href={link.href} onClick={() => setOpen(false)} className="text-sm text-muted-foreground">{link.label}</Link>)}</div></details>)}
+          <Link href="/clients" onClick={() => setOpen(false)} className="border-t border-border py-3 font-semibold">Who we work with</Link>
+          <Link href="/contact" onClick={() => setOpen(false)} className="bg-brand px-5 py-4 text-center font-bold text-background">Start a project</Link>
         </div>
-      </div>
+      </nav>}
     </header>
   )
 }

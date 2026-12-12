@@ -4,13 +4,14 @@ import TimelineStep from '@/components/timeline-step'
 import { MANUFACTURING_STEPS } from '@/lib/constants'
 
 export const metadata: Metadata = {
-  title: 'Manufacturing Process - Tectedge Sports',
+  title: 'Manufacturing Process',
+  alternates: { canonical: '/manufacturing-process' },
   description: 'Learn about our transparent 7-step manufacturing process from inquiry to worldwide delivery.',
 }
 
 export default function ManufacturingProcess() {
   return (
-    <div className="pt-20">
+    <div>
       {/* Hero */}
       <section className="bg-muted py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

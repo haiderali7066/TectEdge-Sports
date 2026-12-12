@@ -1,0 +1,41 @@
+import { z } from 'zod'
+import { defineCollection, defineConfig, fields } from 'v0-cms/config'
+
+export default defineConfig({
+  collections: {
+    homepage: defineCollection({
+      label: 'Homepage sections',
+      body: false,
+      titleField: 'title',
+      schema: z.object({
+        title: z.string(),
+        processHeading: z.string(),
+        processDescription: fields.textarea(),
+        steps: z.array(z.object({ title: z.string(), description: fields.textarea() })),
+        customHeading: z.string(),
+        customDescription: fields.textarea(),
+        customDetails: z.array(z.string()),
+        partnershipHeading: z.string(),
+        partnershipDescription: fields.textarea(),
+        partnershipSteps: z.array(z.object({ title: z.string(), description: fields.textarea() })),
+        faqHeading: z.string(),
+        faqs: z.array(z.object({ question: z.string(), answer: fields.textarea() })),
+        contactHeading: z.string(),
+        contactDescription: fields.textarea(),
+      }),
+    }),
+    featured: defineCollection({
+      label: 'Homepage featured products',
+      body: false,
+      titleField: 'title',
+      schema: z.object({
+        title: z.string().min(1),
+        label: z.string().min(1),
+        description: fields.textarea(),
+        image: fields.image(),
+        href: z.string().min(1),
+        order: z.number(),
+      }),
+    }),
+  },
+})

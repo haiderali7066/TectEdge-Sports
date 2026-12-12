@@ -1,10 +1,11 @@
-import { LucideIcon, Zap, Lightbulb, Factory, Palette } from 'lucide-react'
+import type { IconType } from 'react-icons'
+import { FiEdit3, FiSettings, FiSun, FiZap } from 'react-icons/fi'
 
-const iconMap: Record<string, LucideIcon> = {
-  Zap,
-  Lightbulb,
-  Factory,
-  Palette,
+const iconMap: Record<string, IconType> = {
+  Zap: FiZap,
+  Lightbulb: FiSun,
+  Factory: FiSettings,
+  Palette: FiEdit3,
 }
 
 interface CapabilityCardProps {
@@ -18,7 +19,7 @@ export default function CapabilityCard({
   description,
   icon,
 }: CapabilityCardProps) {
-  const Icon = iconMap[icon] || Zap
+  const Icon = iconMap[icon] || FiZap
 
   return (
     <div className="bg-card border border-border p-8 rounded-xl hover:border-primary hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 group cursor-pointer h-full">
