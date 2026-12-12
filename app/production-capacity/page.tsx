@@ -3,13 +3,14 @@ import { Metadata } from 'next'
 import { PRODUCTION_CAPACITY } from '@/lib/constants'
 
 export const metadata: Metadata = {
-  title: 'Production Capacity - Tectedge Sports',
+  title: 'Production Capacity',
+  alternates: { canonical: '/production-capacity' },
   description: 'View our annual production capacity for gloves and apparel across all product categories.',
 }
 
 export default function ProductionCapacity() {
   return (
-    <div className="pt-20">
+    <div>
       {/* Hero */}
       <section className="bg-muted py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

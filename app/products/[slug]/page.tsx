@@ -25,8 +25,9 @@ export async function generateMetadata({ params }: Props) {
   }
 
   return {
-    title: `${product.name} - Tectedge Sports`,
+    title: product.name,
     description: product.description,
+    alternates: { canonical: `/products/${product.slug}` },
   }
 }
 
@@ -43,7 +44,7 @@ export default async function ProductDetail({ params }: Props) {
   ).slice(0, 3)
 
   return (
-    <div className="pt-20">
+    <div>
       {/* Breadcrumb */}
       <div className="bg-muted py-4">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-sm text-muted-foreground">
@@ -153,7 +154,7 @@ export default async function ProductDetail({ params }: Props) {
             <div>
               <h2 className="text-2xl font-bold mb-6">Ready to Order?</h2>
               <p className="text-muted-foreground mb-8">
-                Fill out the form to request a quote or discuss customization options for this product.
+                Complete the form to open an email draft about a quote or customization options.
               </p>
             </div>
             <ContactForm title="Request a Quote" subtitle="Tell us about your order" />

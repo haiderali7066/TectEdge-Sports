@@ -38,7 +38,7 @@ export default function Products() {
   }, [])
 
   return (
-    <div className="pt-24 md:pt-28">
+    <div>
       {/* Hero */}
       <section className="bg-gradient-to-b from-background to-muted py-16 md:py-24 relative overflow-hidden">
         <div className="absolute inset-0 opacity-30">
