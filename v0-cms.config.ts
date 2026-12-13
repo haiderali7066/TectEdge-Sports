@@ -43,6 +43,17 @@ export default defineConfig({
         productionCapacity: z.string(),
       }),
     }),
+    testimonials: defineCollection({
+      label: 'Client testimonials',
+      body: false,
+      titleField: 'name',
+      schema: z.object({
+        name: z.string().min(1),
+        context: z.string().optional(),
+        quote: fields.textarea(),
+        status: z.enum(['draft', 'published']).default('draft'),
+      }),
+    }),
     featured: defineCollection({
       label: 'Homepage featured products',
       body: false,

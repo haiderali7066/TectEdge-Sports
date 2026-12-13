@@ -12,12 +12,12 @@ export const viewport: Viewport = { themeColor: '#05162e' }
 export const metadata: Metadata = {
   metadataBase: new URL('https://tectedgesports.com'),
   title: { default: 'Tectedge Sports | Custom Gloves & Sportswear Manufacturer', template: '%s | Tectedge Sports' },
-  description: 'Tectedge Sports manufactures custom fitness gloves, boxing gloves and sportswear in Sialkot, Pakistan for brands and businesses worldwide.',
+  description: 'Tectedge Sports manufactures custom sports gloves, footballs and sportswear in Sialkot, Pakistan for brands and businesses worldwide.',
   applicationName: 'Tectedge Sports',
   openGraph: { type: 'website', siteName: 'Tectedge Sports', title: 'Tectedge Sports | Custom Gloves & Sportswear', description: 'Custom gloves and sportswear made for your brand in Sialkot, Pakistan.', images: [{ url: '/images/hero-factory.jpg', alt: 'Tectedge Sports manufacturing' }] },
   twitter: { card: 'summary_large_image' },
   icons: { icon: '/icon.svg', apple: '/apple-icon.png' },
 }
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" className={`${geist.variable} ${geistMono.variable} bg-background`}><body className="bg-background font-sans text-foreground antialiased"><Header /><main className="min-h-screen">{children}</main><Footer /><WhatsAppButton />{process.env.NODE_ENV === 'production' && <Analytics />}</body></html>
+  return <html lang="en" className={`${geist.variable} ${geistMono.variable} bg-background`}><body className="bg-background font-sans text-foreground antialiased"><Header /><div className="min-h-screen">{children}</div><Footer /><WhatsAppButton />{process.env.NODE_ENV === 'production' && <Analytics />}</body></html>
 }

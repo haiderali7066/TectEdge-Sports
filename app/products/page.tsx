@@ -60,7 +60,7 @@ export default async function ProductsPage() {
           const items = products.filter((product) => product.group === section.group)
           if (!items.length) return null
           return (
-            <section key={section.group} className="border-b border-border py-16 md:py-20" aria-labelledby={`${section.group}-heading`}>
+            <section key={section.group} id={section.group} className="border-b border-border py-16 md:py-20 scroll-mt-24" aria-labelledby={`${section.group}-heading`}>
               <div className="mb-9 flex flex-col justify-between gap-5 md:flex-row md:items-end">
                 <div>
                   <p className="eyebrow">{section.eyebrow} <span className="ml-2 text-muted-foreground">{String(items.length).padStart(2, '0')} styles</span></p>
