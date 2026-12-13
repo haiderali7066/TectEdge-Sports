@@ -26,13 +26,13 @@ export default function Header() {
   return (
     <header className="relative z-50 bg-background text-foreground">
       <div className="bg-foreground text-background">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-2 text-xs sm:px-8">
+        <div className="mx-auto flex max-w-screen-2xl items-center justify-between gap-4 px-5 py-2 text-xs sm:px-8">
           <span className="flex items-center gap-2"><FiMapPin aria-hidden="true" /> Made in Sialkot, Pakistan</span>
           <a href={`mailto:${COMPANY.email}`} className="hidden items-center gap-2 hover:underline sm:flex"><FiMail aria-hidden="true" /> {COMPANY.email}</a>
         </div>
       </div>
       <div className="border-b border-border">
-        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-6 px-5 sm:px-8">
+        <div className="mx-auto flex h-20 max-w-screen-2xl items-center justify-between gap-6 px-5 sm:px-8">
           <Link href="/" className="flex items-center gap-3" aria-label="Tectedge Sports home">
             <span className="flex size-10 items-center justify-center rounded-sm bg-brand text-sm font-black text-background">TE</span>
             <span className="flex flex-col leading-none"><span className="text-xl font-black tracking-tight">TECTEDGE</span><span className="mt-1 text-[10px] font-bold tracking-[0.3em] text-muted-foreground">SPORTS</span></span>

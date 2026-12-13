@@ -42,7 +42,7 @@ export default async function ProductsPage() {
   return (
     <main>
       <section className="bg-foreground text-background">
-        <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 md:py-24 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
+        <div className="mx-auto grid max-w-screen-2xl gap-12 px-5 py-16 sm:px-8 md:py-24 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
           <div>
             <p className="eyebrow text-brand-light">Product development & manufacturing</p>
             <h1 className="mt-5 max-w-4xl text-balance text-4xl font-bold tracking-tight md:text-6xl">The right product is where a strong brand begins.</h1>
@@ -55,7 +55,7 @@ export default async function ProductsPage() {
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="mx-auto max-w-screen-2xl px-5 sm:px-8">
         {sections.map((section) => {
           const items = products.filter((product) => product.group === section.group)
           if (!items.length) return null
@@ -78,7 +78,7 @@ export default async function ProductsPage() {
       </div>
 
       <section className="bg-muted">
-        <div className="mx-auto grid max-w-7xl gap-8 px-5 py-16 sm:px-8 md:py-20 lg:grid-cols-[1fr_auto] lg:items-center">
+        <div className="mx-auto grid max-w-screen-2xl gap-8 px-5 py-16 sm:px-8 md:py-20 lg:grid-cols-[1fr_auto] lg:items-center">
           <div><p className="eyebrow">From brief to bulk production</p><h2 className="mt-3 max-w-2xl text-balance text-3xl font-bold tracking-tight md:text-4xl">Have a product in mind that you don&apos;t see here?</h2><p className="mt-4 max-w-2xl text-pretty leading-relaxed text-muted-foreground">Share a sketch, reference sample or a few notes. Our team can help you shape specifications, select materials, develop a sample and plan the production run.</p></div>
           <Link href="/contact" className="inline-flex items-center justify-center gap-3 bg-brand px-6 py-4 text-sm font-bold text-background hover:opacity-90">Start a product brief <span aria-hidden="true">↗</span></Link>
         </div>
