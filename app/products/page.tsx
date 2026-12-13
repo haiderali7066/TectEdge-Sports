@@ -1,151 +1,88 @@
-'use client'
-
-import { Metadata } from 'next'
-import ProductCard from '@/components/product-card'
-import { PRODUCTS } from '@/lib/constants'
+import type { Metadata } from 'next'
 import Link from 'next/link'
+import ProductCard from '@/components/product-card'
+import { getProducts } from '@/lib/products'
 
-// export const metadata = {
-//   title: 'Products - Tectedge Sports',
-//   description: 'Browse our complete range of fitness gloves, boxing gloves, work gloves, and custom sportswear.',
-// }
+export const metadata: Metadata = {
+  title: 'Custom Gloves, Footballs & Sportswear',
+  description: 'Explore 10 custom glove styles, 4 football designs, and 5 hoodie and tracksuit options made for your brand by Tectedge Sports in Sialkot, Pakistan.',
+  alternates: { canonical: '/products' },
+}
 
-export default function Products() {
-  const gloves = PRODUCTS.filter((p) => p.category === 'gloves')
-  const apparel = PRODUCTS.filter((p) => p.category === 'apparel')
+const sections = [
+  {
+    group: 'gloves',
+    eyebrow: 'Our specialty',
+    title: 'Performance gloves, made your way.',
+    description: 'From dependable training essentials to technical sports and work gloves, each style can be developed around your fit, materials, branding and market.',
+  },
+  {
+    group: 'footballs',
+    eyebrow: 'Match ready',
+    title: 'Football designs built for the game.',
+    description: 'Choose a starting construction and tailor the panel layout, surface finish, color story and branding for your club, league or retail range.',
+  },
+  {
+    group: 'hoodies',
+    eyebrow: 'Custom apparel',
+    title: 'Hoodies and tracksuits with your identity.',
+    description: 'Build a cohesive off-pitch and training collection with considered fabrics, clean finishing, and custom decoration options.',
+  },
+  {
+    group: 'other-apparel',
+    eyebrow: 'More from our workshop',
+    title: 'Sportswear and everyday apparel.',
+    description: 'Explore additional activewear and branded apparel options to round out your product range.',
+  },
+] as const
+
+export default async function ProductsPage() {
+  const products = await getProducts()
 
   return (
-    <div>
-      {/* Hero */}
-      <section className="bg-gradient-to-b from-background to-muted py-16 md:py-24 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-30">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-primary rounded-full mix-blend-multiply filter blur-3xl opacity-20"></div>
-          <div className="absolute -bottom-8 left-10 w-72 h-72 bg-secondary rounded-full mix-blend-multiply filter blur-3xl opacity-20"></div>
-        </div>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div data-animate className="">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-balance">
-              Our <span className="text-primary">Premium</span> Products
-            </h1>
-            <p className="text-lg md:text-xl text-muted-foreground max-w-3xl leading-relaxed">
-              Premium quality gloves and apparel manufactured to meet international standards. Choose from our ready collection or request custom products tailored to your needs.
-            </p>
+    <main>
+      <section className="bg-foreground text-background">
+        <div className="mx-auto grid max-w-screen-2xl gap-12 px-5 py-16 sm:px-8 md:py-24 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
+          <div>
+            <p className="eyebrow text-brand-light">Product development & manufacturing</p>
+            <h1 className="mt-5 max-w-4xl text-balance text-4xl font-bold tracking-tight md:text-6xl">The right product is where a strong brand begins.</h1>
+            <p className="mt-6 max-w-2xl text-pretty text-base leading-relaxed text-background/75 md:text-lg">Explore our core range of custom gloves, footballs and apparel. Each collection is a starting point for a product shaped around your customers and your brand.</p>
+            <Link href="/contact" className="mt-8 inline-flex items-center gap-3 bg-brand px-6 py-4 text-sm font-bold text-background transition-opacity hover:opacity-90">Talk through your brief <span aria-hidden="true">↗</span></Link>
+          </div>
+          <div className="grid grid-cols-3 border-y border-background/20 py-6">
+            {[['10', 'glove styles'], ['4', 'football designs'], ['5', 'hoodie & tracksuit options']].map(([count, label]) => <div className="px-3 first:pl-0" key={label}><p className="text-3xl font-bold md:text-4xl">{count}</p><p className="mt-2 text-xs leading-relaxed text-background/65 md:text-sm">{label}</p></div>)}
           </div>
         </div>
       </section>
 
-      {/* Gloves Section */}
-      <section className="py-16 md:py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div data-animate className=" mb-12">
-            <div className="inline-block bg-primary/10 border border-primary/20 rounded-full px-4 py-1.5 mb-4">
-              <span className="text-primary font-semibold text-sm">Our Specialty</span>
-            </div>
-            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-balance">Premium <span className="text-primary">Gloves</span></h2>
-            <p className="text-muted-foreground max-w-2xl text-base md:text-lg">
-              Our core strength. Premium-quality gloves for fitness, boxing, work, and sports applications crafted with precision and durability.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {gloves.map((product, idx) => (
-              <div key={product.id} data-animate className=" " style={{ animationDelay: `${idx * 100}ms`, animationFillMode: 'forwards' }}>
-                <ProductCard {...product} />
+      <div className="mx-auto max-w-screen-2xl px-5 sm:px-8">
+        {sections.map((section) => {
+          const items = products.filter((product) => product.group === section.group)
+          if (!items.length) return null
+          return (
+            <section key={section.group} id={section.group} className="border-b border-border py-16 md:py-20 scroll-mt-24" aria-labelledby={`${section.group}-heading`}>
+              <div className="mb-9 flex flex-col justify-between gap-5 md:flex-row md:items-end">
+                <div>
+                  <p className="eyebrow">{section.eyebrow} <span className="ml-2 text-muted-foreground">{String(items.length).padStart(2, '0')} styles</span></p>
+                  <h2 id={`${section.group}-heading`} className="mt-3 max-w-3xl text-balance text-3xl font-bold tracking-tight md:text-4xl">{section.title}</h2>
+                  <p className="mt-4 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground">{section.description}</p>
+                </div>
+                <Link href="/contact" className="shrink-0 text-sm font-bold text-brand underline-offset-4 hover:underline">Request a custom sample ↗</Link>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Apparel Section */}
-      <section className="py-16 md:py-24 bg-muted relative">
-        <div className="absolute inset-0 opacity-5">
-          <div className="absolute top-0 left-0 w-96 h-96 bg-secondary rounded-full mix-blend-multiply filter blur-3xl"></div>
-        </div>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div data-animate className=" mb-12">
-            <div className="inline-block bg-secondary/10 border border-secondary/20 rounded-full px-4 py-1.5 mb-4">
-              <span className="text-secondary font-semibold text-sm">Expanding Range</span>
-            </div>
-            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-balance">Custom <span className="text-secondary">Apparel</span></h2>
-            <p className="text-muted-foreground max-w-2xl text-base md:text-lg">
-              Complete your brand&apos;s product line with our custom sportswear and activewear options designed for performance.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {apparel.map((product, idx) => (
-              <div key={product.id} data-animate className=" " style={{ animationDelay: `${idx * 100}ms`, animationFillMode: 'forwards' }}>
-                <ProductCard {...product} />
+              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {items.map((product) => <ProductCard key={product.slug} slug={product.slug} name={product.title} image={product.image} shortDescription={product.shortDescription} />)}
               </div>
-            ))}
-          </div>
+            </section>
+          )
+        })}
+      </div>
+
+      <section className="bg-muted">
+        <div className="mx-auto grid max-w-screen-2xl gap-8 px-5 py-16 sm:px-8 md:py-20 lg:grid-cols-[1fr_auto] lg:items-center">
+          <div><p className="eyebrow">From brief to bulk production</p><h2 className="mt-3 max-w-2xl text-balance text-3xl font-bold tracking-tight md:text-4xl">Have a product in mind that you don&apos;t see here?</h2><p className="mt-4 max-w-2xl text-pretty leading-relaxed text-muted-foreground">Share a sketch, reference sample or a few notes. Our team can help you shape specifications, select materials, develop a sample and plan the production run.</p></div>
+          <Link href="/contact" className="inline-flex items-center justify-center gap-3 bg-brand px-6 py-4 text-sm font-bold text-background hover:opacity-90">Start a product brief <span aria-hidden="true">↗</span></Link>
         </div>
       </section>
-
-      {/* Customization Info */}
-      <section className="py-16 md:py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div data-animate className=" bg-gradient-to-br from-primary/10 to-secondary/10 border-2 border-primary/20 rounded-2xl p-8 md:p-12 text-center">
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">Custom Products Available</h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto mb-8 text-base md:text-lg leading-relaxed">
-              Can&apos;t find exactly what you&apos;re looking for? We offer complete customization for all products with flexible MOQs and no hidden costs. From design to delivery, we&apos;re here to support your vision.
-            </p>
-            <Link
-              href="/contact"
-              className="inline-block bg-primary text-primary-foreground px-8 py-3.5 rounded-lg font-semibold hover:shadow-lg transition-all duration-300 transform "
-            >
-              Request Custom Product
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Why Our Products */}
-      <section className="py-16 md:py-24 bg-muted">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div data-animate className=" mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-balance">Why Our <span className="text-primary">Products</span></h2>
-            <p className="text-muted-foreground max-w-2xl text-base md:text-lg">
-              Quality, consistency, and attention to detail set our products apart in the market.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
-            {[
-              { title: 'Premium Materials', desc: 'Only the finest fabrics and components sourced from trusted suppliers' },
-              { title: 'Expert Craftsmanship', desc: 'Skilled artisans with years of experience in sports goods manufacturing' },
-              { title: 'Quality Assurance', desc: 'Rigorous testing at every stage to ensure consistent excellence' },
-              { title: 'Competitive Pricing', desc: 'Direct manufacturing means better value for your investment' },
-              { title: 'Fast Delivery', desc: 'Efficient production processes ensure timely fulfillment' },
-              { title: 'Customization Support', desc: 'Full design and development support for your unique needs' },
-            ].map((item, idx) => (
-              <div key={item.title} data-animate className="  p-6 rounded-xl border border-border hover:border-primary hover:shadow-lg transition-all duration-300 group" style={{ animationDelay: `${idx * 50}ms`, animationFillMode: 'forwards' }}>
-                <h3 className="font-bold text-lg mb-2 group-hover:text-primary transition-colors">{item.title}</h3>
-                <p className="text-muted-foreground text-sm">{item.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="py-16 md:py-24 bg-gradient-to-r from-foreground to-foreground/90 text-white relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-white rounded-full mix-blend-multiply filter blur-3xl"></div>
-        </div>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div data-animate className=" text-center">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-balance text-white">Ready to Order?</h2>
-            <p className="text-white/80 max-w-2xl mx-auto mb-8 text-base md:text-lg">
-              Get in touch with our sales team to place an order or request samples.
-            </p>
-            <Link href="/contact" className="inline-block bg-white text-foreground px-8 py-3.5 rounded-lg font-semibold hover:shadow-xl transition-all duration-300 transform ">
-              Start Your Order
-            </Link>
-          </div>
-        </div>
-      </section>
-    </div>
+    </main>
   )
 }

@@ -1,180 +1,26 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
-import { Metadata } from 'next'
+import { FiArrowRight, FiCheck } from 'react-icons/fi'
 import TimelineStep from '@/components/timeline-step'
 import { MANUFACTURING_STEPS } from '@/lib/constants'
 
 export const metadata: Metadata = {
-  title: 'Manufacturing Process',
+  title: 'Our Manufacturing Process',
+  description: 'See how Tectedge Sports works with your team from first inquiry and sampling through production and shipping.',
   alternates: { canonical: '/manufacturing-process' },
-  description: 'Learn about our transparent 7-step manufacturing process from inquiry to worldwide delivery.',
 }
 
+const commitments = [
+  { title: 'Understand the brief', description: 'We start by discussing the product, its use and the specifications you have in mind.' },
+  { title: 'Review before moving ahead', description: 'Work through a sample and confirm the details before production begins.' },
+  { title: 'Stay connected', description: 'Keep communication open as the project moves through its agreed stages.' },
+]
+
 export default function ManufacturingProcess() {
-  return (
-    <div>
-      {/* Hero */}
-      <section className="bg-muted py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h1 className="text-4xl sm:text-5xl font-bold mb-6">Our Manufacturing Process</h1>
-          <p className="text-xl text-muted-foreground max-w-3xl">
-            A transparent, structured approach to ensure quality and reliability at every stage of production.
-          </p>
-        </div>
-      </section>
-
-      {/* Timeline */}
-      <section className="py-20">
-        <div className="max-w-2xl mx-auto px-4 sm:px-6">
-          {MANUFACTURING_STEPS.map((step, index) => (
-            <TimelineStep
-              key={step.step}
-              {...step}
-              isLast={index === MANUFACTURING_STEPS.length - 1}
-            />
-          ))}
-        </div>
-      </section>
-
-      {/* Process Details */}
-      <section className="py-20 bg-muted">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold mb-12">The Details</h2>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-            {/* Initial Phase */}
-            <div>
-              <h3 className="text-xl font-bold mb-6">Initial Phase (Steps 1-3)</h3>
-              <div className="space-y-6">
-                <div>
-                  <h4 className="font-semibold mb-2">Quick Communication</h4>
-                  <p className="text-muted-foreground text-sm">
-                    We respond to inquiries within 24 hours. Your dedicated account manager will guide you through the entire process.
-                  </p>
-                </div>
-                <div>
-                  <h4 className="font-semibold mb-2">Detailed Consultation</h4>
-                  <p className="text-muted-foreground text-sm">
-                    We understand your requirements, target market, and specifications to create the perfect product.
-                  </p>
-                </div>
-                <div>
-                  <h4 className="font-semibold mb-2">Design & Sampling</h4>
-                  <p className="text-muted-foreground text-sm">
-                    Our design team creates prototypes and samples for your evaluation, with revisions included.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Production & Delivery */}
-            <div>
-              <h3 className="text-xl font-bold mb-6">Production Phase (Steps 4-7)</h3>
-              <div className="space-y-6">
-                <div>
-                  <h4 className="font-semibold mb-2">Approval & Setup</h4>
-                  <p className="text-muted-foreground text-sm">
-                    Once you approve the samples, we finalize specifications and set up the production line.
-                  </p>
-                </div>
-                <div>
-                  <h4 className="font-semibold mb-2">Full-Scale Manufacturing</h4>
-                  <p className="text-muted-foreground text-sm">
-                    Production begins with regular updates sent to you. We maintain strict timelines to meet your deadline.
-                  </p>
-                </div>
-                <div>
-                  <h4 className="font-semibold mb-2">Quality Control & Shipping</h4>
-                  <p className="text-muted-foreground text-sm">
-                    Every product undergoes rigorous inspection before packaging and fast shipping via DHL or FedEx.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Key Commitments */}
-      <section className="py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold mb-12">Our Commitments</h2>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[
-              {
-                title: 'Speed',
-                description: 'Fast turnaround without compromising quality.',
-              },
-              {
-                title: 'Transparency',
-                description: 'Real-time updates on production progress.',
-              },
-              {
-                title: 'Quality',
-                description: 'Strict quality control at every stage.',
-              },
-              {
-                title: 'Reliability',
-                description: 'On-time delivery, always.',
-              },
-            ].map((item) => (
-              <div key={item.title} className="bg-muted border border-border p-6 rounded text-center">
-                <h3 className="font-semibold mb-2">{item.title}</h3>
-                <p className="text-muted-foreground text-sm">{item.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ-style Section */}
-      <section className="py-20 bg-muted">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
-          <h2 className="text-3xl font-bold mb-12">Common Questions</h2>
-
-          <div className="space-y-8">
-            {[
-              {
-                q: 'How long does the entire process take?',
-                a: 'From inquiry to delivery typically takes 6-10 weeks depending on order size and complexity.',
-              },
-              {
-                q: 'Can I request modifications during production?',
-                a: 'Minor changes can be accommodated if requested early. Major changes would require sample revision.',
-              },
-              {
-                q: 'What payment terms do you offer?',
-                a: 'We offer flexible payment terms. Typically 50% deposit and 50% before shipping.',
-              },
-              {
-                q: 'Do you provide private labeling?',
-                a: 'Yes! Private label and OEM services are available for all our products.',
-              },
-            ].map((item) => (
-              <div key={item.q}>
-                <h3 className="font-semibold mb-2">{item.q}</h3>
-                <p className="text-muted-foreground">{item.a}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-bold mb-6">Start Your Manufacturing Journey</h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto mb-8">
-            Ready to bring your product to life? Get in touch to discuss your project.
-          </p>
-          <Link
-            href="/contact"
-            className="inline-block bg-foreground text-white px-8 py-3 rounded font-medium hover:bg-gray-800 transition"
-          >
-            Get in Touch
-          </Link>
-        </div>
-      </section>
-    </div>
-  )
+  return <main>
+    <section className="bg-foreground py-16 text-background md:py-24"><div className="mx-auto max-w-screen-2xl px-5 sm:px-8"><p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-light">From first conversation to delivery</p><h1 className="mt-4 max-w-4xl text-balance text-4xl font-bold tracking-tight md:text-6xl">A clear process, with room to get the details right.</h1><p className="mt-6 max-w-2xl text-base leading-relaxed text-background/75 md:text-lg">Every product has its own requirements. These are the typical stages we work through together.</p></div></section>
+    <section className="bg-background py-16 md:py-20"><div className="mx-auto max-w-3xl px-5 sm:px-8"><p className="eyebrow">The steps</p><h2 className="mt-3 text-balance text-3xl font-bold tracking-tight md:text-4xl">How a project moves forward</h2><div className="mt-10">{MANUFACTURING_STEPS.map((step, index) => <TimelineStep key={step.step} {...step} isLast={index === MANUFACTURING_STEPS.length - 1} />)}</div></div></section>
+    <section className="bg-muted py-16 md:py-20"><div className="mx-auto max-w-screen-2xl px-5 sm:px-8"><p className="eyebrow">What guides the work</p><h2 className="mt-3 max-w-2xl text-balance text-3xl font-bold tracking-tight md:text-4xl">The important decisions stay in view.</h2><div className="mt-9 grid gap-5 md:grid-cols-3">{commitments.map((item) => <article key={item.title} className="border border-border bg-background p-6 sm:p-7"><FiCheck className="text-brand" size={22} aria-hidden="true"/><h3 className="mt-5 text-lg font-bold">{item.title}</h3><p className="mt-3 text-sm leading-relaxed text-muted-foreground">{item.description}</p></article>)}</div></div></section>
+    <section className="bg-background py-16 md:py-20"><div className="mx-auto flex max-w-screen-2xl flex-col gap-6 px-5 sm:px-8 md:flex-row md:items-end md:justify-between"><div><p className="eyebrow">Every project is different</p><h2 className="mt-3 max-w-2xl text-balance text-3xl font-bold tracking-tight md:text-4xl">Have a question about your timeline?</h2><p className="mt-4 max-w-xl leading-relaxed text-muted-foreground">Product complexity, specifications and order details can affect timings. Talk with us about your project.</p></div><Link href="/contact" className="inline-flex items-center justify-center gap-3 self-start bg-brand px-6 py-4 text-sm font-bold text-background md:self-auto">Discuss your project <FiArrowRight aria-hidden="true" /></Link></div></section>
+  </main>
 }

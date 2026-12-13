@@ -1,8 +1,9 @@
 import type { MetadataRoute } from 'next'
-import { PRODUCTS } from '@/lib/constants'
+import { getProducts } from '@/lib/products'
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = 'https://tectedgesports.com'
   const pages = ['', '/about', '/products', '/capabilities', '/manufacturing-process', '/production-capacity', '/clients', '/contact']
-  return [...pages, ...PRODUCTS.map((product) => `/products/${product.slug}`)].map((path) => ({ url: `${base}${path}` }))
+  const products = await getProducts()
+  return [...pages, ...products.map((product) => `/products/${product.slug}`)].map((path) => ({ url: `${base}${path}` }))
 }

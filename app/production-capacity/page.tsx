@@ -1,186 +1,28 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
-import { Metadata } from 'next'
+import { FiArrowRight } from 'react-icons/fi'
 import { PRODUCTION_CAPACITY } from '@/lib/constants'
 
 export const metadata: Metadata = {
   title: 'Production Capacity',
+  description: 'Explore Tectedge Sports production capacity for gloves and apparel and discuss your product requirements with our team.',
   alternates: { canonical: '/production-capacity' },
-  description: 'View our annual production capacity for gloves and apparel across all product categories.',
 }
 
+const considerations = [
+  { title: 'Product mix', description: 'Requirements vary across glove, apparel and other sports goods styles.' },
+  { title: 'Specifications', description: 'Materials, sizes and finishing details help shape the production plan.' },
+  { title: 'Project schedule', description: 'Share your target dates early so the team can discuss a suitable timeline.' },
+]
+
 export default function ProductionCapacity() {
-  return (
-    <div>
-      {/* Hero */}
-      <section className="bg-muted py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h1 className="text-4xl sm:text-5xl font-bold mb-6">Production Capacity</h1>
-          <p className="text-xl text-muted-foreground max-w-3xl">
-            View our annual production capabilities across all product categories.
-          </p>
-        </div>
-      </section>
-
-      {/* Capacity Overview */}
-      <section className="py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
-            {/* Gloves */}
-            <div>
-              <h2 className="text-2xl font-bold mb-8">Gloves Production</h2>
-              <div className="space-y-4">
-                {PRODUCTION_CAPACITY.gloves.map((item) => (
-                  <div
-                    key={item.name}
-                    className="bg-muted border border-border rounded p-6 flex justify-between items-center"
-                  >
-                    <span className="font-medium text-foreground">{item.name}</span>
-                    <span className="text-2xl font-bold text-foreground">{item.capacity}</span>
-                  </div>
-                ))}
-              </div>
-
-              <div className="mt-8 bg-foreground text-white rounded p-6">
-                <p className="font-semibold mb-2">Total Glove Capacity</p>
-                <p className="text-3xl font-bold">
-                  2,750,000 <span className="text-sm font-medium">pairs annually</span>
-                </p>
-              </div>
-            </div>
-
-            {/* Apparel */}
-            <div>
-              <h2 className="text-2xl font-bold mb-8">Apparel Production</h2>
-              <div className="space-y-4">
-                {PRODUCTION_CAPACITY.apparel.map((item) => (
-                  <div
-                    key={item.name}
-                    className="bg-muted border border-border rounded p-6 flex justify-between items-center"
-                  >
-                    <span className="font-medium text-foreground">{item.name}</span>
-                    <span className="text-2xl font-bold text-foreground">{item.capacity}</span>
-                  </div>
-                ))}
-              </div>
-
-              <div className="mt-8 bg-foreground text-white rounded p-6">
-                <p className="font-semibold mb-2">Total Apparel Capacity</p>
-                <p className="text-3xl font-bold">
-                  3,900,000 <span className="text-sm font-medium">pieces annually</span>
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Capacity Details */}
-      <section className="py-20 bg-muted">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold mb-12">What This Means for You</h2>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {[
-              {
-                title: 'Scalability',
-                description:
-                  'From small startups to large wholesale orders, we can handle projects of any size.',
-              },
-              {
-                title: 'Flexibility',
-                description:
-                  'Our production capabilities allow us to accommodate custom orders and rush requests.',
-              },
-              {
-                title: 'Consistency',
-                description:
-                  'Large volumes maintained with consistent quality across all production batches.',
-              },
-            ].map((item) => (
-              <div key={item.title} className="bg-white border border-border p-8 rounded">
-                <h3 className="font-semibold text-lg mb-3">{item.title}</h3>
-                <p className="text-muted-foreground text-sm">{item.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Production Timeline */}
-      <section className="py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold mb-12">Production Timeline</h2>
-
-          <div className="bg-muted border border-border rounded p-12">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              <div className="text-center">
-                <div className="text-4xl font-bold text-foreground mb-2">1-2 weeks</div>
-                <p className="text-muted-foreground">Sampling & Design Approval</p>
-              </div>
-              <div className="text-center border-l border-r border-border">
-                <div className="text-4xl font-bold text-foreground mb-2">4-8 weeks</div>
-                <p className="text-muted-foreground">Full Production Run</p>
-              </div>
-              <div className="text-center">
-                <div className="text-4xl font-bold text-foreground mb-2">1-2 weeks</div>
-                <p className="text-muted-foreground">QC & International Shipping</p>
-              </div>
-            </div>
-            <p className="text-center text-muted-foreground mt-8 text-sm">
-              *Timeline varies based on order complexity and volume. Rush orders available on request.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section className="py-20 bg-muted">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
-          <h2 className="text-3xl font-bold mb-12">Capacity Questions</h2>
-
-          <div className="space-y-8">
-            {[
-              {
-                q: 'What if my order exceeds current capacity?',
-                a: 'We can prioritize your order and expand production. Contact us to discuss large orders.',
-              },
-              {
-                q: 'Are there any minimum order limits?',
-                a: 'MOQs vary by product. Some products have no MOQ for custom orders. Check product details or contact us.',
-              },
-              {
-                q: 'Can you handle seasonal peaks?',
-                a: 'Yes! We have the capacity and flexibility to handle seasonal fluctuations in demand.',
-              },
-              {
-                q: 'How do you maintain quality with high volumes?',
-                a: 'Real-time quality monitoring at every production stage ensures consistency regardless of volume.',
-              },
-            ].map((item) => (
-              <div key={item.q}>
-                <h3 className="font-semibold mb-2">{item.q}</h3>
-                <p className="text-muted-foreground">{item.a}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-bold mb-6">Need Custom Capacity?</h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto mb-8">
-            Have a unique requirement? Let's discuss how we can meet your specific production needs.
-          </p>
-          <Link
-            href="/contact"
-            className="inline-block bg-foreground text-white px-8 py-3 rounded font-medium hover:bg-gray-800 transition"
-          >
-            Discuss Your Order
-          </Link>
-        </div>
-      </section>
-    </div>
-  )
+  return <main>
+    <section className="bg-foreground py-16 text-background md:py-24"><div className="mx-auto max-w-screen-2xl px-5 sm:px-8"><p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-light">Planning your product range</p><h1 className="mt-4 max-w-4xl text-balance text-4xl font-bold tracking-tight md:text-6xl">Production capacity that starts with a practical conversation.</h1><p className="mt-6 max-w-2xl text-base leading-relaxed text-background/75 md:text-lg">Explore the capacity figures currently listed for our glove and apparel categories. Talk with us to discuss how your specific products and quantities fit.</p></div></section>
+    <section className="bg-background py-16 md:py-20"><div className="mx-auto grid max-w-screen-2xl gap-10 px-5 sm:px-8 lg:grid-cols-2 lg:gap-12">{[
+      { id: 'gloves-capacity', title: 'Gloves production', items: PRODUCTION_CAPACITY.gloves, total: '2,750,000', unit: 'pairs annually' },
+      { id: 'apparel-capacity', title: 'Apparel production', items: PRODUCTION_CAPACITY.apparel, total: '3,900,000', unit: 'pieces annually' },
+    ].map((category) => <section key={category.id} aria-labelledby={category.id}><h2 id={category.id} className="text-2xl font-bold">{category.title}</h2><div className="mt-6 flex flex-col gap-3">{category.items.map((item) => <div key={item.name} className="flex flex-col gap-1 border border-border bg-muted p-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:p-5"><span className="font-medium">{item.name}</span><span className="text-lg font-bold sm:text-xl">{item.capacity}</span></div>)}</div><div className="mt-4 bg-foreground p-5 text-background sm:p-6"><p className="text-sm font-semibold text-background/75">Listed combined capacity</p><p className="mt-2 text-2xl font-bold sm:text-3xl">{category.total} <span className="text-sm font-medium text-background/75">{category.unit}</span></p></div></section>)}</div></section>
+    <section className="bg-muted py-16 md:py-20"><div className="mx-auto max-w-screen-2xl px-5 sm:px-8"><p className="eyebrow">Planning together</p><h2 className="mt-3 max-w-2xl text-balance text-3xl font-bold tracking-tight md:text-4xl">What shapes the right production plan?</h2><div className="mt-9 grid gap-5 md:grid-cols-3">{considerations.map((item) => <article key={item.title} className="border border-border bg-background p-6 sm:p-7"><h3 className="text-lg font-bold">{item.title}</h3><p className="mt-3 text-sm leading-relaxed text-muted-foreground">{item.description}</p></article>)}</div></div></section>
+    <section className="bg-background py-16 md:py-20"><div className="mx-auto flex max-w-screen-2xl flex-col gap-6 px-5 sm:px-8 md:flex-row md:items-end md:justify-between"><div><p className="eyebrow">Have an order in mind?</p><h2 className="mt-3 max-w-2xl text-balance text-3xl font-bold tracking-tight md:text-4xl">Let&apos;s discuss the details.</h2><p className="mt-4 max-w-xl leading-relaxed text-muted-foreground">Share your product mix, quantity and requirements. We&apos;ll talk through what the project involves.</p></div><Link href="/contact" className="inline-flex items-center justify-center gap-3 self-start bg-brand px-6 py-4 text-sm font-bold text-background md:self-auto">Discuss your order <FiArrowRight aria-hidden="true" /></Link></div></section>
+  </main>
 }

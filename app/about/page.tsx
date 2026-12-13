@@ -1,245 +1,26 @@
-'use client'
-
+import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
-import { Metadata } from 'next'
+import { FiArrowRight, FiCheck, FiMapPin, FiMessageCircle, FiPackage } from 'react-icons/fi'
 import { COMPANY } from '@/lib/constants'
-import { FiAward, FiGlobe, FiUsers, FiZap } from 'react-icons/fi'
 
-// export const metadata = {
-//   title: 'About Tectedge Sports - Premium Manufacturing Partner',
-//   description: 'Learn about Tectedge Sports, Sialkot-based manufacturer of fitness gloves and sportswear for global brands.',
-// }
+export const metadata: Metadata = {
+  title: 'About Tectedge Sports',
+  description: 'Meet Tectedge Sports, a Sialkot-based manufacturing partner for custom gloves, footballs and sportswear.',
+  alternates: { canonical: '/about' },
+}
+
+const principles = [
+  { icon: FiMessageCircle, title: 'Talk through the details', description: 'Start with a real conversation about your product, customers and priorities.' },
+  { icon: FiPackage, title: 'Review before production', description: 'Develop and refine a sample so the details are clear before moving ahead.' },
+  { icon: FiMapPin, title: 'Work with our Sialkot team', description: 'Speak directly with the people helping shape your manufacturing brief.' },
+]
 
 export default function About() {
-  const expertise = [
-    {
-      title: 'Gloves (Our Core Strength)',
-      items: [
-        'Fitness & Weightlifting Gloves',
-        'Boxing & Training Gloves',
-        'Work & Safety Gloves',
-        'Custom Private Label Gloves',
-      ],
-    },
-    {
-      title: 'Custom Apparel',
-      items: [
-        'Gym Wear & Activewear',
-        'Hoodies & Streetwear',
-        'Tracksuits & Training Apparel',
-      ],
-    },
-  ]
-
-  const benefits = [
-    'Specialized in glove manufacturing',
-    'Low MOQs for startups',
-    'Private label & OEM support',
-    'Competitive pricing',
-    'Strict quality control',
-    'On-time delivery',
-  ]
-
-  const values = [
-    {
-      icon: FiAward,
-      title: 'Quality First',
-      description: 'Uncompromising standards in every product we manufacture'
-    },
-    {
-      icon: FiUsers,
-      title: 'Partnership Focus',
-      description: 'Building long-term relationships with all our clients'
-    },
-    {
-      icon: FiZap,
-      title: 'Fast Execution',
-      description: 'Quick turnarounds without sacrificing quality standards'
-    },
-    {
-      icon: FiGlobe,
-      title: 'Global Reach',
-      description: 'Serving clients across North America, Europe, and beyond'
-    },
-  ]
-
-  return (
-    <div>
-      {/* Hero */}
-      <section className="bg-gradient-to-b from-background to-muted py-16 md:py-24 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-30">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-primary rounded-full mix-blend-multiply filter blur-3xl opacity-20"></div>
-        </div>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div data-animate className="">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-balance">
-              About <span className="text-primary">Tectedge Sports</span>
-            </h1>
-            <p className="text-lg md:text-xl text-muted-foreground max-w-3xl leading-relaxed">
-              A Pakistan-based manufacturing company from Sialkot—the global hub of sports goods production, trusted by international brands for delivering high-quality gloves and custom apparel.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Company Overview */}
-      <section className="py-16 md:py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 items-center">
-            <div data-animate className="">
-              <h2 className="text-3xl md:text-4xl font-bold mb-6 text-balance">Our <span className="text-secondary">Story</span></h2>
-              <p className="text-muted-foreground mb-4 leading-relaxed text-base md:text-lg">
-                We specialize in fitness and work gloves designed for performance, durability, and long-term use. Our products are built to meet the expectations of modern fitness brands, Amazon sellers, and industrial buyers in the UK, USA, and worldwide markets.
-              </p>
-              <p className="text-muted-foreground mb-6 leading-relaxed text-base md:text-lg">
-                What sets us apart is simple: consistent quality, clear communication, and reliable production. We don&apos;t just manufacture products—we help build brands.
-              </p>
-              <Link href="/contact" className="text-primary font-semibold hover:gap-2 transition-all duration-300 inline-flex items-center gap-1 group">
-                Partner With Us <span className="group-hover:translate-x-1 transition-transform">→</span>
-              </Link>
-            </div>
-            <div data-animate className=" relative h-80 md:h-96">
-              <Image
-                src="/images/about-company.jpg"
-                alt="Tectedge Sports Team"
-                fill
-                className="object-cover rounded-2xl shadow-xl"
-                unoptimized
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Core Values */}
-      <section className="py-16 md:py-24 bg-muted relative">
-        <div className="absolute inset-0 opacity-5">
-          <div className="absolute bottom-0 left-0 w-96 h-96 bg-secondary rounded-full mix-blend-multiply filter blur-3xl"></div>
-        </div>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div data-animate className=" mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-balance">Our <span className="text-accent">Core Values</span></h2>
-            <p className="text-muted-foreground max-w-2xl text-base md:text-lg">
-              These principles guide every decision we make and every product we create.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {values.map((value, idx) => {
-              const Icon = value.icon
-              return (
-                <div key={value.title} data-animate className="  p-6 rounded-xl border border-border bg-background hover:border-primary hover:shadow-lg transition-all duration-300 group" style={{ animationDelay: `${idx * 100}ms`, animationFillMode: 'forwards' }}>
-                  <div className="inline-block p-3 bg-primary/10 rounded-lg mb-4 group-hover:bg-primary/20  transition-all duration-300">
-                    <Icon size={28} className="text-primary" />
-                  </div>
-                  <h3 className="font-semibold text-lg mb-2 group-hover:text-primary transition-colors">{value.title}</h3>
-                  <p className="text-muted-foreground text-sm">{value.description}</p>
-                </div>
-              )
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Sialkot Advantage */}
-      <section className="py-16 md:py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div data-animate className=" mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-balance">The <span className="text-primary">Sialkot</span> Advantage</h2>
-            <p className="text-muted-foreground max-w-2xl text-base md:text-lg">
-              Located in the world's premier sports goods manufacturing hub, we benefit from decades of expertise, established supply chains, and a culture of quality.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
-            {[
-              { title: '70+ Years of Heritage', desc: 'Built on decades of sports goods manufacturing expertise' },
-              { title: 'Expert Supply Chain', desc: 'Access to premium materials and suppliers' },
-              { title: 'Competitive Pricing', desc: 'Cost advantages from established infrastructure' },
-            ].map((item, idx) => (
-              <div key={item.title} data-animate className="  p-8 rounded-xl border-2 border-primary/20 hover:border-primary hover:bg-primary/5 transition-all duration-300 group" style={{ animationDelay: `${idx * 100}ms`, animationFillMode: 'forwards' }}>
-                <h3 className="font-bold text-lg mb-2 text-primary group-hover:text-secondary transition-colors">{item.title}</h3>
-                <p className="text-muted-foreground">{item.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Expertise */}
-      <section className="py-16 md:py-24 bg-muted">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div data-animate className=" mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-balance">Our <span className="text-secondary">Expertise</span></h2>
-            <p className="text-muted-foreground max-w-2xl text-base md:text-lg">
-              Specialized manufacturing across multiple categories with consistent quality standards.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
-            {expertise.map((category, idx) => (
-              <div key={category.title} data-animate className=" " style={{ animationDelay: `${idx * 100}ms`, animationFillMode: 'forwards' }}>
-                <h3 className="font-bold text-2xl mb-6 text-primary">{category.title}</h3>
-                <ul className="space-y-3">
-                  {category.items.map((item, itemIdx) => (
-                    <li key={item} className="flex items-center space-x-3  " style={{ animationDelay: `${(idx * 100) + (itemIdx * 50)}ms`, animationFillMode: 'forwards' }}>
-                      <div className="w-2 h-2 bg-gradient-to-br from-primary to-secondary rounded-full flex-shrink-0"></div>
-                      <span className="text-foreground font-medium">{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Why Choose Us */}
-      <section className="py-16 md:py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div data-animate className=" mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-balance">Why <span className="text-accent">Choose Tectedge</span></h2>
-            <p className="text-muted-foreground max-w-2xl text-base md:text-lg">
-              When you partner with us, you get more than a manufacturer—you get a committed partner invested in your success.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
-            {benefits.map((benefit, idx) => (
-              <div key={benefit} data-animate className="  p-6 rounded-xl bg-gradient-to-br from-primary/5 to-secondary/5 border border-primary/10 hover:border-primary hover:shadow-lg transition-all duration-300 group flex items-start gap-3" style={{ animationDelay: `${idx * 50}ms`, animationFillMode: 'forwards' }}>
-                <div className="w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center flex-shrink-0 font-bold text-sm mt-0.5 group-hover:bg-secondary transition-colors">
-                  ✓
-                </div>
-                <span className="font-medium text-foreground group-hover:text-primary transition-colors">{benefit}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="py-16 md:py-24 bg-gradient-to-r from-foreground to-foreground/90 text-white relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-white rounded-full mix-blend-multiply filter blur-3xl"></div>
-        </div>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div data-animate className=" text-center">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-balance text-white">Ready to Work Together?</h2>
-            <p className="text-white/80 max-w-2xl mx-auto mb-8 text-base md:text-lg">
-              Let&apos;s discuss how we can support your brand&apos;s growth.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link href="/contact" className="bg-white text-foreground px-8 py-3.5 rounded-lg font-semibold hover:shadow-xl transition-all duration-300 transform  inline-block">
-                Get in Touch
-              </Link>
-              <Link href="/products" className="border-2 border-white text-white px-8 py-3.5 rounded-lg font-semibold hover:bg-white hover:text-foreground transition-all duration-300 transform  inline-block">
-                View Products
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
-  )
+  return <main>
+    <section className="bg-foreground py-16 text-background md:py-24"><div className="mx-auto max-w-screen-2xl px-5 sm:px-8"><p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-light">About Tectedge Sports</p><h1 className="mt-4 max-w-4xl text-balance text-4xl font-bold tracking-tight md:text-6xl">A manufacturing partner for the products you want to put your name on.</h1><p className="mt-6 max-w-2xl text-base leading-relaxed text-background/75 md:text-lg">We&apos;re based in Sialkot, Pakistan, and work with businesses developing custom gloves, footballs and sportswear. Bring us a clear spec, a sample or the start of an idea.</p></div></section>
+    <section className="bg-background py-16 md:py-24"><div className="mx-auto grid max-w-screen-2xl items-center gap-9 px-5 sm:px-8 md:grid-cols-2 md:gap-16"><div className="relative aspect-[4/3] overflow-hidden"><Image src="/images/about-company.jpg" alt="Tectedge Sports company and manufacturing team" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" /></div><div><p className="eyebrow">A practical way to get started</p><h2 className="mt-3 text-balance text-3xl font-bold tracking-tight md:text-4xl">Clear steps. Open communication.</h2><p className="mt-5 leading-relaxed text-muted-foreground">Every project has its own requirements. We take time to understand yours, talk through product details, and work with you on samples before production decisions are made.</p><ul className="mt-6 flex flex-col gap-4">{['Discuss your product and intended market', 'Explore materials, fit, construction and branding', 'Review a sample and agree on the next steps'].map((item) => <li key={item} className="flex items-start gap-3 text-sm font-semibold"><FiCheck className="mt-0.5 shrink-0 text-brand" aria-hidden="true"/>{item}</li>)}</ul><Link href="/manufacturing-process" className="mt-8 inline-flex items-center gap-3 border-b border-brand pb-2 text-sm font-bold">See how we work <FiArrowRight aria-hidden="true" /></Link></div></div></section>
+    <section className="bg-muted py-16 md:py-20"><div className="mx-auto max-w-screen-2xl px-5 sm:px-8"><p className="eyebrow">What you can expect</p><h2 className="mt-3 max-w-2xl text-balance text-3xl font-bold tracking-tight md:text-4xl">A relationship built around the work.</h2><div className="mt-9 grid gap-5 md:grid-cols-3">{principles.map(({ icon: Icon, title, description }) => <article key={title} className="border border-border bg-background p-6 sm:p-7"><Icon className="text-brand" size={23} aria-hidden="true"/><h3 className="mt-5 text-lg font-bold">{title}</h3><p className="mt-3 text-sm leading-relaxed text-muted-foreground">{description}</p></article>)}</div></div></section>
+    <section className="bg-background py-16 md:py-20"><div className="mx-auto flex max-w-screen-2xl flex-col gap-6 px-5 sm:px-8 md:flex-row md:items-end md:justify-between"><div><p className="eyebrow">Start with a conversation</p><h2 className="mt-3 max-w-2xl text-balance text-3xl font-bold tracking-tight md:text-4xl">Have a product in mind?</h2><p className="mt-4 max-w-xl leading-relaxed text-muted-foreground">Tell us what you&apos;re working on and we&apos;ll help you figure out a practical next step.</p></div><Link href="/contact" className="inline-flex items-center justify-center gap-3 self-start bg-brand px-6 py-4 text-sm font-bold text-background md:self-auto">Talk to our team <FiArrowRight aria-hidden="true" /></Link></div></section>
+  </main>
 }
