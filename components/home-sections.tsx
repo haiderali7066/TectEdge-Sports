@@ -4,6 +4,7 @@ import { FiArrowRight, FiCheck, FiMail, FiMapPin } from 'react-icons/fi'
 import { cms } from '@/lib/cms'
 import { COMPANY } from '@/lib/constants'
 import ContactForm from '@/components/contact-form'
+import TestimonialCarousel from '@/components/testimonial-carousel'
 
 export default async function HomeSections() {
   const [entry, testimonialEntries] = await Promise.all([
@@ -57,18 +58,12 @@ export default async function HomeSections() {
         <div className="px-5 py-14 sm:px-8 md:px-14 md:py-20"><p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-light">Made yours</p><h2 className="mt-4 text-balance text-3xl font-bold tracking-tight md:text-5xl">{content.customHeading}</h2><p className="mt-5 leading-relaxed text-background/75">{content.customDescription}</p><ul className="mt-7 flex flex-col gap-4">{content.customDetails.map(detail => <li key={detail} className="flex items-start gap-3 text-sm font-semibold"><FiCheck className="mt-0.5 shrink-0 text-brand-light" aria-hidden="true" />{detail}</li>)}</ul><Link href="/contact" className="mt-8 inline-flex items-center gap-4 bg-brand px-6 py-4 text-sm font-bold text-background hover:opacity-90">Discuss your project <FiArrowRight aria-hidden="true" /></Link></div>
       </div>
     </section>
-    {testimonials.length > 0 && <section className="bg-background py-16 md:py-20" aria-labelledby="testimonials-heading">
-      <div className="mx-auto max-w-screen-2xl px-5 sm:px-8">
-        <p className="eyebrow">Partner feedback</p>
-        <h2 id="testimonials-heading" className="mt-3 text-balance text-3xl font-bold tracking-tight md:text-4xl">Words from the people we work with.</h2>
-        <div className="mt-8 grid gap-5 md:grid-cols-2">
-          {testimonials.map(({ slug, data }) => <figure key={slug} className="flex flex-col justify-between gap-6 border border-border bg-muted p-6 sm:p-8">
-            <blockquote className="text-lg leading-relaxed">“{data.quote}”</blockquote>
-            <figcaption><cite className="not-italic font-bold">{data.name}</cite>{data.context && <span className="mt-1 block text-sm text-muted-foreground">{data.context}</span>}</figcaption>
-          </figure>)}
-        </div>
-      </div>
-    </section>}
+    <TestimonialCarousel testimonials={testimonials.map(({ slug, data }) => ({
+      slug,
+      name: data.name,
+      context: data.context,
+      quote: data.quote,
+    }))} />
     <section className="bg-background py-16 md:py-24">
       <div className="mx-auto grid max-w-screen-2xl gap-9 px-5 sm:px-8 md:grid-cols-[0.8fr_1.2fr] md:gap-16">
         <div><p className="eyebrow">Good to know</p><h2 className="mt-3 text-balance text-3xl font-bold tracking-tight md:text-5xl">{content.faqHeading}</h2></div>
